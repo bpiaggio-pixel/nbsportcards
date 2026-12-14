@@ -3,10 +3,12 @@
 import React from "react";
 import { createPortal } from "react-dom";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
-import { Heart, X, ShoppingCart, Check, SlidersHorizontal, Sparkles, BadgePercent, Zap } from "lucide-react";
+import {
+  Heart, X, ShoppingCart, Check, SlidersHorizontal, Sparkles,
+  ArrowRight, ShieldCheck, Truck, Users, PackageOpen
+} from "lucide-react";
 import { motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import BannerFX from "@/components/BannerFX";
 import Image from "next/image";
 
 type Sport = "basketball" | "soccer" | "nfl" | "pokemon" | "other";
@@ -159,27 +161,6 @@ function parsePercent(input: unknown, fallbackYes = 1) {
 }
 
 /* -------------------------
-   BANNER (por deporte)
--------------------------- */
-function getBannerSrc(s: "all" | Sport) {
-  if (s === "basketball") return "/banners/basketball1.webp";
-  if (s === "soccer") return "/banners/soccer.webp";
-  if (s === "nfl") return "/banners/nfl.webp";
-  if (s === "pokemon") return "/banners/pokemon.webp";
-  if (s === "other") return "/banners/others5.webp";
-  return "/banners/all9d1.webp";
-}
-
-function getBannerIconSrc(s: "all" | Sport) {
-  if (s === "basketball") return "/icons/cards-basketball.png";
-  if (s === "soccer") return "/icons/cards-soccer.png";
-  if (s === "nfl") return "/icons/cards-nfl.png";
-  if (s === "pokemon") return "/icons/cards-pokemon.png";
-  if (s === "other") return "/icons/cards-other.png";
-  return "/icons/cards-all.png";
-}
-
-/* -------------------------
    TOP SHOWCASE (rotating)
 -------------------------- */
 function rotateLeft<T>(arr: T[]) {
@@ -219,12 +200,12 @@ React.useEffect(() => {
 
   return (
     <section className="w-full bg-white">
-      <div className="w-full px-6 py-6">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
         <div className="relative overflow-hidden">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_25%,rgba(255,255,255,0.95),rgba(255,255,255,0)_60%)]" />
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[260px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.9),rgba(255,255,255,0)_62%)] opacity-70" />
 
-          <div className="relative h-[350px] pb-4">
+          <div className="relative h-[290px] pb-2">
             {order.map((c, idx) => {
               const x = slotX[idx] ?? 0;
               const dist = Math.abs(idx - centerIdx);
@@ -1089,140 +1070,162 @@ const topShowcaseItems = React.useMemo(() => {
 }, [topShowcaseCards]);
 
   const favCount = React.useMemo(() => Object.values(wishlist).filter(Boolean).length, [wishlist]);
-function getBannerDiscount(sport: string) {
-  switch (sport) {
-    case "soccer":
-      return "10% OFF";
-    case "basketball":
-      return "5% OFF";
-    case "nfl":
-      return "8% OFF";
-    case "pokemon":
-      return "BEST DEALS";
-    default:
-      return "BEST DEALS";
-  }
-}
-
-
-function getBannerSubtitle(sport: string, t: any) {
-  switch (sport) {
-    case "soccer":
-      return t("banner.soccer");
-    case "basketball":
-      return t("banner.basketball");
-    case "nfl":
-      return t("banner.nfl");
-    case "pokemon":
-      return t("banner.pokemon");
-    default:
-      return t("banner.all");
-  }
-}
-
   return (
-<div className="relative min-h-screen text-white bg-[linear-gradient(to_bottom,#071120_0px,#163d70_340px,#c5c5c5_340px,#ffffff_450px)]">
-<div className="pointer-events-none absolute left-0 top-[340px] w-full h-[410px] z-0">
-  <img
-    src="/fondo-gris5.webp"
-    alt=""
-    className="w-full h-full object-cover "
-  />
-</div>
+<div className="relative min-h-screen bg-white text-[#0b1730]">
 
 
 {/* MAIN */}
-{/* BANNER SOLO EN COLUMNA DE TARJETAS */}
-<div className="mb-9 overflow-hidden">
-  <div className="relative h-[160px] sm:h-[220px] md:h-[340px] w-full ">
+{/* PREMIUM WHITE HERO — presentation only; existing store logic stays unchanged */}
+<section className="relative overflow-hidden border-b border-slate-100 bg-white">
+  <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_44%,rgba(56,189,248,0.10),transparent_26%),radial-gradient(circle_at_65%_52%,rgba(37,99,235,0.06),transparent_38%)]" />
+  <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:px-6 md:min-h-[500px] md:grid-cols-[0.92fr_1.08fr] md:py-14">
+    <div className="relative z-10">
+      <p className="mb-4 text-xs font-bold uppercase tracking-[0.28em] text-[#5d7391]">
+        Trading cards & collectibles
+      </p>
+      <h1 className="max-w-[620px] text-4xl font-black leading-[0.98] tracking-[-0.04em] text-[#071427] sm:text-5xl md:text-6xl">
+        {locale === "es" ? (<>Más que cartas,<br /><span className="text-[#0878f9]">una pasión.</span></>) : (<>More than cards,<br /><span className="text-[#0878f9]">a passion.</span></>)}
+      </h1>
+      <p className="mt-6 max-w-[560px] text-base leading-7 text-[#566b84]">
+        {locale === "es"
+          ? "Comprá, coleccioná y descubrí tarjetas deportivas, productos sellados y piezas únicas para tu colección."
+          : "Shop, collect and discover sports cards, sealed products and unique pieces for your collection."}
+      </p>
 
-    {/* FX atrás */}
-    <div className="pointer-events-none absolute inset-0 z-[7] hidden md:block">
-      <BannerFX density={240} />
-    </div>
+      <div className="mt-7 flex flex-wrap gap-3">
+        <a href="#store-grid" className="inline-flex items-center gap-2 rounded-xl bg-[#0878f9] px-6 py-3 text-sm font-bold text-white shadow-[0_12px_30px_rgba(8,120,249,0.22)] transition hover:-translate-y-0.5 hover:bg-[#006bea]">
+          {locale === "es" ? "Explorar cartas" : "Explore cards"}<ArrowRight size={16} />
+        </a>
+        <a href={`/${locale}?product_type=sealed#store-grid`} className="inline-flex items-center gap-2 rounded-xl border border-[#cbd7e6] bg-white px-6 py-3 text-sm font-bold text-[#10233d] transition hover:border-[#8abcf8] hover:bg-[#f7fbff]">
+          {locale === "es" ? "Ver productos sellados" : "View sealed products"}
+        </a>
+      </div>
 
-
-
-
-
-<div className="pointer-events-none absolute bottom-0 left-0 w-full h-24 md:h-32 bg-gradient-to-t from-[#071a33]/75 md:from-[#071a33] via-transparent to-transparent z-20" />
-
-
-    {/* PNG jugadores */}
-    <div className="relative h-[160px] sm:h-[220px] md:h-[300px] w-full bg-gradient-to-b from-[#020617] via-[#041a2b] to-transparent">
-<div className="pointer-events-none absolute inset-0 z-30">
-  <div className="mx-auto flex h-full max-w-7xl items-start px-4 lg:px-6">
-    
-    <div className="pt-6 md:pt-10 ml-2 md:ml-8 lg:ml-12 text-white">
-      <div className="flex max-w-[320px] flex-col leading-tight">
-        
-        {/* CATEGORÍA */}
-<span className="text-xs md:text-sm font-semibold tracking-[0.12em] text-sky-300/90 uppercase">
-  {sport === "pokemon" && "POKEMON CARDS"}
-  {sport === "soccer" && "SOCCER CARDS"}
-  {sport === "basketball" && "BASKETBALL CARDS"}
-  {sport === "nfl" && "NFL CARDS"}
-  {sport === "all" && "TRADING CARDS"}
-</span>
-
-        {/* DESCUENTO */}
-        <span className="mt-1 text-4xl md:text-6xl font-extrabold tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]">
-          {getBannerDiscount(sport)}
-        </span>
-
-        {/* SUBTEXTO CON BADGE */}
-        <div className="mt-4 flex max-w-[440px] items-center gap-4">
-  <img
-    src={getBannerIconSrc(sport)}
-    alt=""
-    className="h-12 w-12 shrink-0 object-contain opacity-95 drop-shadow-[0_8px_18px_rgba(0,0,0,0.35)]"
-  />
-
-  <div className="flex items-start gap-3">
-    <span className="mt-1.5 h-8 w-1 rounded-full bg-sky-300 shadow-[0_0_16px_rgba(56,189,248,0.7)]" />
-    <p className="text-sm md:text-base font-medium leading-snug text-white/85 drop-shadow">
-      {getBannerSubtitle(sport, t)}
-    </p>
-  </div>
-</div>
-
+      <div className="mt-9 grid max-w-[650px] grid-cols-2 gap-4 sm:grid-cols-4">
+        {[
+          { icon: ShieldCheck, title: locale === "es" ? "Pagos seguros" : "Secure payments", sub: "MercadoPago · PayPal" },
+          { icon: Truck, title: locale === "es" ? "Envíos internacionales" : "International shipping", sub: "AR · US · EU" },
+          { icon: Sparkles, title: `+${Math.max(total, 380)} cards`, sub: locale === "es" ? "en catálogo" : "in catalog" },
+          { icon: Users, title: locale === "es" ? "Comunidad" : "Community", sub: locale === "es" ? "de coleccionistas" : "of collectors" },
+        ].map(({ icon: Icon, title, sub }) => (
+          <div key={title} className="flex items-center gap-3">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#dbe8f6] bg-[#f7fbff] text-[#0878f9]">
+              <Icon size={18} />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold text-[#10233d]">{title}</p>
+              <p className="mt-0.5 text-[10px] text-[#73859a]">{sub}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
 
-  </div>
-</div>  
+    <div className="relative min-h-[360px] md:min-h-[440px]">
+      {/* PNG único con las 3 bases/pedestales. Guardar en public/hero/card-pedestals.png */}
+      <img
+        src="/hero/card-pedestals.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-[45px] left-1/2 z-0 w-[112%] max-w-[760px] -translate-x-1/2 select-none object-contain"
+        draggable={false}
+      />
 
+      {/* Las tarjetas siguen siendo reales/dinámicas; sólo reemplazamos los pedestales CSS por el PNG */}
+      <div className="absolute inset-x-0 bottom-[104px] top-0 z-10 flex items-end justify-center gap-0 sm:gap-1 md:bottom-[118px]">
+        {(topShowcaseItems.length ? topShowcaseItems.slice(0, 3) : []).map((card, index) => {
+          const isCenter = index === 1;
+          const sideClass = index === 0
+            ? "z-10 translate-x-5 translate-y-2 -rotate-[4deg]"
+            : index === 2
+            ? "z-10 -translate-x-5 translate-y-2 rotate-[4deg]"
+            : "z-30 -translate-y-3";
 
-
-<Image
-        src={getBannerSrc(sport)}
-        alt="Category banner"
-        fill
-        priority
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 900px"
-className="relative z-10 object-contain object-bottom 
-translate-y-4 md:translate-y-12 
-translate-x-14 md:translate-x-40 
-select-none p-6 md:p-10 scale-115 md:scale-125 md:animate-[bannerZoom_10s_ease-in-out_infinite_alternate]"      />
+          return (
+            <button
+              type="button"
+              key={card.id}
+              onClick={() => openCard(card.id)}
+              className={[
+                "group relative flex flex-col items-center transition duration-300",
+                isCenter ? "w-[35%] max-w-[220px]" : "w-[31%] max-w-[195px]",
+                sideClass,
+              ].join(" ")}
+            >
+              <div className="relative z-20 w-full overflow-hidden rounded-[18px] border border-[#d9e6f4] bg-white p-2 shadow-[0_22px_60px_rgba(18,55,95,0.18)] transition duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_30px_76px_rgba(13,95,170,0.25)]">
+                <div className="relative aspect-[0.74] w-full overflow-hidden rounded-[11px] bg-[linear-gradient(145deg,#fbfdff,#eef5fb)]">
+                  <img src={card.image} alt={card.title} className="h-full w-full object-contain p-2" draggable={false} />
+                </div>
+              </div>
+            </button>
+          );
+        })}
+      </div>
     </div>
-
-
-    <style jsx>{`
-      @keyframes bannerZoom {
-        from {
-          transform: scale(1);
-        }
-        to {
-          transform: scale(1.09);
-        }
-      }
-    `}</style>
   </div>
-</div>
+</section>
 
-<div className="relative z-20 mx-auto -mt-30 md:-mt-36 grid max-w-7xl grid-cols-1 gap-8 px-4 py-6 lg:grid-cols-[280px_1fr] lg:px-6 lg:py-10">
+{/* SHOP BY CATEGORY */}
+<section className="mx-auto max-w-7xl px-4 pt-10 pb-3 sm:px-6">
+  <h2 className="mb-6 text-left text-2xl font-black tracking-tight text-[#10233d]">
+    {locale === "es" ? "Comprar por categoría" : "Shop by Category"}
+  </h2>
+
+ <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+    {[
+      { href: "pokemon", label: "Pokemon", img: "/banners/pokemon2.webp" },
+      { href: "soccer", label: locale === "es" ? "Fútbol" : "Soccer", img: "/banners/soccer2.webp" },
+      { href: "basketball", label: "Basketball", img: "/banners/basketball2.webp" },
+      { href: "nfl", label: "NFL", img: "/banners/nfl2.webp" },
+      { href: "other", label: locale === "es" ? "Otros" : "Other", img: "/banners/others2.webp" },
+    ].map((cat) => (
+      <a
+        key={cat.href}
+        href={`/${locale}/${cat.href}`}
+        className={[
+  "group relative h-28 overflow-hidden rounded-[18px] border border-[#dbe6f1] bg-[#f7fbff] shadow-[0_10px_30px_rgba(22,60,100,0.06)] transition hover:-translate-y-1 hover:border-[#9ecbff] hover:shadow-[0_16px_36px_rgba(22,87,150,0.12)]",
+
+  // Pokemon (lo dejamos igual, funciona bien)
+  
+
+  // Soccer (más azul, menos celeste)
+  
+
+  // Basketball (más contraste hacia azul)
+  
+
+  // NFL (más profundo, más “serio”)
+  
+
+  // Other (más violeta/azulado, menos celeste)
+  
+
+].filter(Boolean).join(" ")}
+      >
+        <img
+          src={cat.img}
+          alt={cat.label}
+          className="absolute inset-0 h-full w-full object-cover opacity-95 transition duration-300 group-hover:scale-110 group-hover:opacity-100"
+        />
+
+        <div className="absolute bottom-3 left-3 right-3">
+          <p className="text-sm font-bold text-[#10233d]">
+            {cat.label}
+          </p>
+          <p className="mt-0.5 text-xs font-medium text-[#6f8198]">
+            {locale === "es" ? "Ver categoría" : "Shop category"}
+          </p>
+        </div>
+      </a>
+    ))}
+  </div>
+
+</section>
+
+
+<div id="store-grid" className="relative z-20 mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-10 lg:grid-cols-[280px_1fr] lg:px-6 lg:py-12">
         {/* SIDEBAR */}
-<aside className="hidden lg:block space-y-6 rounded-3xl bg-[linear-gradient(to_bottom,#d1d5db_0px,#ffffff_320px)] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.14)] backdrop-blur-md lg:p-6">         
+<aside className="hidden lg:block space-y-6 rounded-[24px] border border-[#e0e8f1] bg-white p-4 shadow-[0_18px_55px_rgba(28,62,97,0.08)] lg:p-6">         
         <div className="flex items-center justify-between mb-9">
           <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-gray-700">
   <SlidersHorizontal size={16} className="opacity-80" />
@@ -1581,14 +1584,14 @@ select-none p-6 md:p-10 scale-115 md:scale-125 md:animate-[bannerZoom_10s_ease-i
   <button
     type="button"
     onClick={() => setSortOpen((prev) => !prev)}
-   className="rounded-xl border border-[#2b4b72] bg-[#163153] px-3 py-2 text-sm text-[#dbeafe] shadow-sm outline-none transition hover:bg-[#1f4068] focus:ring-2 focus:ring-sky-300/20 flex items-center gap-2 whitespace-nowrap"
+   className="rounded-xl border border-[#d5e0ec] bg-white px-3 py-2 text-sm font-semibold text-[#28415e] shadow-sm outline-none transition hover:border-[#9bc7f9] hover:bg-[#f7fbff] focus:ring-2 focus:ring-blue-500/15 flex items-center gap-2 whitespace-nowrap"
   >
     <span>{selectedSortLabel}</span>
     <span className="text-xs opacity-80">▾</span>
   </button>
 
   {sortOpen && (
-    <div className="absolute right-0 z-50 mt-2 min-w-full overflow-hidden rounded-xl border border-[#2b4b72] bg-[#10233d]/95 backdrop-blur-md shadow-[0_20px_60px_rgba(2,8,20,0.45)]">
+    <div className="absolute right-0 z-50 mt-2 min-w-full overflow-hidden rounded-xl border border-[#d5e0ec] bg-white/98 backdrop-blur-md shadow-[0_20px_60px_rgba(30,70,110,0.16)]">
       {sortOptions.map((opt) => (
         <button
           key={opt.value}
@@ -1597,7 +1600,7 @@ select-none p-6 md:p-10 scale-115 md:scale-125 md:animate-[bannerZoom_10s_ease-i
             setSort(opt.value);
             setSortOpen(false);
           }}
-          className="block w-full px-4 py-2 text-left text-sm text-[#dbeafe] transition hover:bg-[#186ba1] hover:text-white"
+          className="block w-full px-4 py-2 text-left text-sm text-[#28415e] transition hover:bg-[#eef7ff] hover:text-[#0878f9]"
         >
           {opt.label}
         </button>
@@ -1701,61 +1704,18 @@ fetch("/api/analytics/event", {
       {/* CARROUSEL ABAJO */}
       <TopCardsShowcase items={topShowcaseItems} onSelect={(id) => openCard(id)} />
 
-{/* SHOP BY CATEGORY */}
-<section className="mx-auto max-w-7xl px-4 pb-10">
-  <h2 className="mt-5 mb-3 text-center text-lg font-bold tracking-tight text-sky-500">
-    {locale === "es" ? "Comprar por categoría" : "Shop by Category"}
-  </h2>
-<div className="mx-auto mt-1 mb-8 h-px w-150 bg-gradient-to-r from-transparent via-gray-300 to-transparent" />
- <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-    {[
-      { href: "pokemon", label: "Pokemon", img: "/banners/pokemon2.webp" },
-      { href: "soccer", label: locale === "es" ? "Fútbol" : "Soccer", img: "/banners/soccer2.webp" },
-      { href: "basketball", label: "Basketball", img: "/banners/basketball2.webp" },
-      { href: "nfl", label: "NFL", img: "/banners/nfl2.webp" },
-      { href: "other", label: locale === "es" ? "Otros" : "Other", img: "/banners/others2.webp" },
-    ].map((cat) => (
-      <a
-        key={cat.href}
-        href={`/${locale}/${cat.href}`}
-        className={[
-  "group relative h-28 overflow-hidden rounded-2xl border border-sky-200 shadow-sm transition hover:-translate-y-1 hover:shadow-md",
-
-  // Pokemon (lo dejamos igual, funciona bien)
-  cat.href === "pokemon" && "bg-gradient-to-br from-sky-50 via-cyan-50 to-blue-100",
-
-  // Soccer (más azul, menos celeste)
-  cat.href === "soccer" && "bg-gradient-to-br from-blue-100 via-blue-200 to-indigo-200",
-
-  // Basketball (más contraste hacia azul)
-  cat.href === "basketball" && "bg-gradient-to-br from-indigo-100 to-blue-100",
-
-  // NFL (más profundo, más “serio”)
-  cat.href === "nfl" && "bg-gradient-to-br from-blue-100 via-indigo-200 to-blue-400",
-
-  // Other (más violeta/azulado, menos celeste)
-  cat.href === "other" && "bg-gradient-to-br from-indigo-100 via-blue-200 to-cyan-200",
-
-].filter(Boolean).join(" ")}
-      >
-        <img
-          src={cat.img}
-          alt={cat.label}
-          className="absolute inset-0 h-full w-full object-cover opacity-90 transition duration-300 group-hover:scale-115 group-hover:opacity-100"
-        />
-
-        <div className="absolute bottom-3 left-3 right-3">
-          <p className="text-sm font-bold text-gray-900">
-            {cat.label}
-          </p>
-          <p className="mt-0.5 text-xs font-medium text-gray-500">
-            {locale === "es" ? "Ver categoría" : "Shop category"}
-          </p>
-        </div>
-      </a>
-    ))}
-  </div>
-
+{/* SEALED PRODUCTS PROMO */}
+<section className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+  <a href={`/${locale}?product_type=sealed#store-grid`} className="group relative block min-h-[180px] overflow-hidden rounded-[26px] border border-[#d9e6f3] bg-[linear-gradient(105deg,#ffffff_0%,#f5faff_52%,#e9f5ff_100%)] p-7 shadow-[0_14px_40px_rgba(21,63,105,0.07)] transition hover:-translate-y-0.5 hover:shadow-[0_20px_50px_rgba(21,86,150,0.12)] sm:p-9">
+    <div className="pointer-events-none absolute right-[-30px] top-[-55px] h-64 w-64 rounded-full bg-[#5ac8ff]/15 blur-3xl" />
+    <div className="relative z-10 max-w-[440px]">
+      <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-[#0878f9] text-white shadow-[0_8px_22px_rgba(8,120,249,0.24)]"><PackageOpen size={20} /></div>
+      <h2 className="text-2xl font-black tracking-tight text-[#10233d]">{locale === "es" ? "Productos sellados" : "Sealed products"}</h2>
+      <p className="mt-2 text-sm leading-6 text-[#657a92]">{locale === "es" ? "Descubrí boxes, packs y sets sellados dentro de nuestro catálogo." : "Discover sealed boxes, packs and sets available in our catalog."}</p>
+      <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#0878f9]">{locale === "es" ? "Ver productos sellados" : "View sealed products"}<ArrowRight size={15} /></span>
+    </div>
+    <div className="pointer-events-none absolute bottom-[-45px] right-[8%] h-[150px] w-[360px] rounded-[50%] border-[3px] border-[#58c2ff] opacity-70 shadow-[0_0_20px_rgba(32,168,255,0.55),0_0_60px_rgba(0,119,255,0.18)]" />
+  </a>
 </section>
 
 {/* GUIDE / BLOG BANNERS */}
@@ -1763,7 +1723,7 @@ fetch("/api/analytics/event", {
   <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
     <a
       href={`/${locale}/guide`}
-      className="group relative min-h-[190px] overflow-hidden rounded-3xl border border-gray-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+      className="group relative min-h-[190px] overflow-hidden rounded-[24px] border border-[#dce6f0] bg-[linear-gradient(135deg,#ffffff,#f8fbff)] p-8 shadow-[0_12px_35px_rgba(26,68,108,0.06)] transition hover:-translate-y-1 hover:border-[#a8d0fa] hover:shadow-[0_18px_45px_rgba(26,90,150,0.11)]"
     >
       <div className="relative z-10 max-w-[50%]">
         <p className="text-2xl font-bold text-gray-900">
@@ -1785,7 +1745,7 @@ fetch("/api/analytics/event", {
 
     <a
       href={`/${locale}/blog`}
-      className="group relative min-h-[190px] overflow-hidden rounded-3xl border border-gray-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+      className="group relative min-h-[190px] overflow-hidden rounded-[24px] border border-[#dce6f0] bg-[linear-gradient(135deg,#ffffff,#f8fbff)] p-8 shadow-[0_12px_35px_rgba(26,68,108,0.06)] transition hover:-translate-y-1 hover:border-[#a8d0fa] hover:shadow-[0_18px_45px_rgba(26,90,150,0.11)]"
     >
       <div className="relative z-10 max-w-[45%]">
         <p className="text-2xl font-bold text-gray-900">
@@ -2090,7 +2050,7 @@ onPointerCancel={(e) => {
       ? "bg-orange-500 text-white scale-[0.97]"
       : addedToCartId === normId(selectedCard.id)
       ? "bg-emerald-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.35)] scale-[0.97]"
-      : "bg-gradient-to-r from-sky-400 to-sky-600 text-white hover:from-sky-600 hover:to-sky-800 shadow-md active:scale-[0.97]",
+      : "bg-[#0878f9] text-white hover:bg-[#006bea] shadow-[0_8px_20px_rgba(8,120,249,0.20)] active:scale-[0.97]",
   ].join(" ")}
 >
   {(selectedCard.stock ?? 0) <= 0 ? (
@@ -2317,7 +2277,7 @@ const inventoryBadge = getInventoryBadge(card);
       {/* ✅ STOCK: gris cuando no hay stock */}
       <div
   className={[
-    "relative overflow-hidden rounded-[20px] border border-gray-200 bg-white shadow-sm transition group-hover:shadow-lg h-full flex flex-col",
+    "relative overflow-hidden rounded-[20px] border border-gray-200 bg-white shadow-[0_8px_28px_rgba(32,62,92,0.07)] transition group-hover:shadow-[0_16px_38px_rgba(32,85,135,0.13)] h-full flex flex-col",
     outOfStock ? "opacity-60" : "",
   ].join(" ")}
 >
@@ -2433,7 +2393,7 @@ const inventoryBadge = getInventoryBadge(card);
         ? "bg-orange-500 text-white scale-[0.97] cursor-pointer"
         : added
         ? "bg-emerald-500 text-white shadow-[0_0_20px_rgba(16,185,129,0.35)] scale-[0.97] cursor-pointer"
-        : "bg-gradient-to-r from-sky-400 to-sky-600 text-white hover:from-sky-600 hover:to-sky-800 shadow-md active:scale-[0.97] cursor-pointer",
+        : "bg-[#0878f9] text-white hover:bg-[#006bea] shadow-[0_8px_20px_rgba(8,120,249,0.20)] active:scale-[0.97] cursor-pointer",
     ].join(" ")}
   >
     {outOfStock ? (

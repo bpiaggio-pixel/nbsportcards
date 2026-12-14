@@ -30,8 +30,9 @@ export default async function StoreLayout({
 
 
 
-<footer className="border-t border-gray-200 bg-gray-100">
-  <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
+<footer className="border-t border-[#17365d] bg-[linear-gradient(135deg,#061426_0%,#08203a_55%,#07182c_100%)] text-white">
+  <div className="relative mx-auto max-w-7xl overflow-hidden px-4 py-10 sm:px-6 sm:py-12">
+    <div className="pointer-events-none absolute right-[-80px] top-[-120px] h-72 w-72 rounded-full bg-sky-400/10 blur-3xl" />
     <div className="flex flex-col gap-10 lg:min-h-[200px] lg:flex-row lg:items-start lg:justify-between lg:gap-16">
       
       {/* izquierda */}
@@ -46,19 +47,19 @@ export default async function StoreLayout({
     />
 
     <div>
-      <p className="text-sm font-semibold">Cards & Collectibles</p>
-      <p className="mt-1 text-sm text-gray-500">{t("tagline")}</p>
+      <p className="text-sm font-semibold text-white">Cards & Collectibles</p>
+      <p className="mt-1 text-sm text-[#8fa8c7]">{t("tagline")}</p>
     </div>
   </div>
 
-  <div className="mt-6 space-y-1 text-[13px] leading-5 text-gray-500">
+  <div className="mt-6 space-y-1 text-[13px] leading-5 text-[#8fa8c7]">
     <p>{t("currencyNotice")}</p>
     <p>{t("shippingNotice")}</p>
   </div>
 
 {/* payment methods */}
 <div className="mt-8">
-  <p className="text-sm font-semibold text-gray-900">{t("paymentMethods")}</p>
+  <p className="text-sm font-semibold text-white">{t("paymentMethods")}</p>
 
   <div className="mt-4 flex flex-wrap items-center gap-2.5">
     <PaymentBadge label="PayPal">
@@ -125,67 +126,67 @@ export default async function StoreLayout({
 
       {/* centro - navegación */}
 <div className="flex-1 lg:max-w-[360px]">
-  <p className="text-sm font-semibold text-gray-900">{t("explore")}</p>
+  <p className="text-sm font-semibold text-white">{t("explore")}</p>
 
   <div className="mt-4 grid grid-cols-3 gap-x-10 gap-y-6">
     <div className="space-y-3 text-sm">
-      <Link href="/" className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+      <Link href="/" className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
         Home
       </Link>
 
-      <Link href="/blog" className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+      <Link href="/blog" className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
         {t("blog")}
       </Link>
 
-      <Link href="/guide" className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+      <Link href="/guide" className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
         {t("guide")}
       </Link>
 
-      <Link href="/favorites" className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+      <Link href="/favorites" className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
         {t("favorites")}
       </Link>
 
-      <Link href="/orders" className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+      <Link href="/orders" className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
         {t("orders")}
       </Link>
 
-      <Link href="/cart" className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+      <Link href="/cart" className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
         {t("cart")}
       </Link>
     </div>
 <div className="space-y-3 text-sm">
-  <p className="font-semibold text-gray-900">Categorías</p>
+  <p className="font-semibold text-white">Categorías</p>
 
-  <Link href={`/${locale}/pokemon`} className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+  <Link href={`/${locale}/pokemon`} className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
     Pokemon
   </Link>
 
-  <Link href={`/${locale}/soccer`} className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+  <Link href={`/${locale}/soccer`} className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
     Soccer
   </Link>
 
-  <Link href={`/${locale}/basketball`} className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+  <Link href={`/${locale}/basketball`} className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
     Basketball
   </Link>
 
-  <Link href={`/${locale}/nfl`} className="block text-gray-600 hover:text-sky-600 hover:font-semibold">
+  <Link href={`/${locale}/nfl`} className="block text-[#a7bdd7] hover:text-[#58b8ff] hover:font-semibold">
     NFL
   </Link>
 </div>
     <div className="space-y-3 text-sm">
-      <Link href="/privacy" className="block text-gray-500 hover:text-sky-600 hover:font-semibold">
+      <Link href="/privacy" className="block text-[#8fa8c7] hover:text-[#58b8ff] hover:font-semibold">
         {t("privacy")}
       </Link>
 
-      <Link href="/terms" className="block text-gray-500 hover:text-sky-600 hover:font-semibold">
+      <Link href="/terms" className="block text-[#8fa8c7] hover:text-[#58b8ff] hover:font-semibold">
         {t("terms")}
       </Link>
 
-      <Link href="/help" className="block text-gray-500 hover:text-sky-600 hover:font-semibold">
+      <Link href="/help" className="block text-[#8fa8c7] hover:text-[#58b8ff] hover:font-semibold">
         {t("support")}
       </Link>
 
-      <Link href="/shipping" className="block text-gray-500 hover:text-sky-600 hover:font-semibold">
+      <Link href="/shipping" className="block text-[#8fa8c7] hover:text-[#58b8ff] hover:font-semibold">
         {t("shippingpol")}
       </Link>
     </div>
@@ -194,16 +195,16 @@ export default async function StoreLayout({
 
      {/* derecha - newsletter */}
 <div className="w-full max-w-sm min-h-0">
-  <p className="text-sm font-semibold text-gray-900">{t("stayUpdated")}</p>
-  <p className="mt-1 text-sm text-gray-500">{t("newsletterText")}</p>
+  <p className="text-sm font-semibold text-white">{t("stayUpdated")}</p>
+  <p className="mt-1 text-sm text-[#8fa8c7]">{t("newsletterText")}</p>
 
   <NewsletterForm locale={locale === "es" ? "es" : "en"} />
 </div>
 
     </div>
 
-    <div className="mt-6 border-t border-gray-200 pt-5 sm:mt-8 sm:pt-7">
-      <p className="text-center text-xs text-gray-500 sm:text-left">
+    <div className="mt-6 border-t border-[#1c3a60] pt-5 sm:mt-8 sm:pt-7">
+      <p className="text-center text-xs text-[#8fa8c7] sm:text-left">
         © {new Date().getFullYear()} NB Cards & Collectibles. {t("rights")}
       </p>
     </div>
@@ -225,7 +226,7 @@ function PaymentBadge({
   return (
     <div
       aria-label={label}
-      className="flex h-[32px] w-[78px] items-center justify-center rounded-[2px] border border-gray-300 bg-white px-[4px]"
+      className="flex h-[32px] w-[78px] items-center justify-center rounded-[2px] border border-white/15 bg-white px-[4px] shadow-[0_6px_18px_rgba(0,0,0,0.14)]"
     >
       {children}
     </div>

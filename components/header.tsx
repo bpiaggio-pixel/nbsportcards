@@ -236,34 +236,34 @@ const isHome = React.useMemo(() => {
   const glow = "from-sky-400/35 via-cyan-300/25 to-blue-500/35";
 
 const headerBg =
-  "bg-gradient-to-r from-[#061120] via-[#0a1b33] to-[#0b1730]";
+  "bg-white/95 backdrop-blur-xl";
 
 const surface =
-  "bg-[#0f223d]/88 backdrop-blur-md";
+  "bg-white/90 backdrop-blur-md";
 
-const surfaceSoft = "bg-[#112746]/72";
+const surfaceSoft = "bg-[#f5f8fc]";
 
 const border =
-  "border border-[#9ecbff]/12";
+  "border border-[#dbe5f0]";
 
-const textMain = "text-[#eef6ff]";
-const textSoft = "text-[#c4d9f7]";
-const textMuted = "text-[#8ea8cb]";
+const textMain = "text-[#0b1730]";
+const textSoft = "text-[#3d5572]";
+const textMuted = "text-[#7b8ea7]";
 
 const hoverSurface =
-  "hover:bg-[#18365f]/92";
+  "hover:bg-[#eef6ff]";
 
 const ring =
-  "focus:ring-2 focus:ring-sky-300/25";
+  "focus:ring-2 focus:ring-blue-500/20";
 
 const primaryBtn =
   "bg-gradient-to-r from-[#3b82f6] to-[#2563eb] text-white hover:from-[#60a5fa] hover:to-[#3b82f6]";
 
 const dropdownBg =
-  "bg-[#10233f]/96 backdrop-blur-xl";
+  "bg-white/98 backdrop-blur-xl";
 
   return (
-    <header className={`sticky top-0 z-[9999] ${headerBg} border-b border-[#9ecbff]/10 shadow-[0_10px_40px_rgba(3,10,24,0.35)]`}>
+    <header className={`sticky top-0 z-[9999] ${headerBg} border-b border-[#dbe5f0] shadow-[0_8px_30px_rgba(15,45,80,0.07)]`}>
       <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-4">
         {/* ✅ DESKTOP (sm+): como antes, en una fila */}
         <div className="hidden sm:flex items-center gap-6">
@@ -276,13 +276,13 @@ const dropdownBg =
     alt="NB"
     width={40}
     height={40}
-    className="h-10 w-10 object-contain"
+    className="h-9 w-9 object-contain"
     priority
   />
 
   <span>
-<span className="text-xl text-[#eef6ff]">Cards</span>
-<span className="text-xs text-[#9fb7d6]">   & collectibles</span>
+<span className="text-xl text-[#0b1730]">Cards</span>
+<span className="text-xs text-[#6f8198]">   & collectibles</span>
   </span>
 </Link>
 
@@ -291,7 +291,7 @@ const dropdownBg =
   <div className="relative w-full group">
 <Search
   size={18}
-  className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-[#8ea8cb] transition group-hover:text-[#b7d4f8] group-focus-within:text-[#5f7593]"
+  className="pointer-events-none absolute left-4 top-1/2 z-10 -translate-y-1/2 text-[#7187a1] transition group-hover:text-[#2563eb] group-focus-within:text-[#2563eb]"
 />
     <input
       placeholder={t("searchPlaceholder")}
@@ -309,15 +309,15 @@ const dropdownBg =
         const safePath = pathname ?? "/";
         router.replace(qs ? `${safePath}?${qs}` : safePath);
       }}
-className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 text-sm ${textMain} placeholder:${textMuted} outline-none transition ${hoverSurface} hover:border-sky-300/25 focus:bg-[#f8fbff] focus:text-[#1b2a41] focus:placeholder:text-[#6b7f99] ${ring}`}
+className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 text-sm ${textMain} placeholder:${textMuted} outline-none transition ${hoverSurface} hover:border-blue-300/60 focus:bg-white focus:text-[#1b2a41] focus:placeholder:text-[#6b7f99] ${ring}`}
     />
   </div>
 ) : (
               <Link
   href="/"
-  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
 >
-  <LayoutGrid size={16} className="text-white" />
+  <LayoutGrid size={16} className="text-[#0b1730]" />
   <span>{t("cards")}</span>
 </Link>
             )}
@@ -328,52 +328,52 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
               <>
                 <Link
                   href="/blog"
-                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
                 >
-                  <FileText size={16} className="relative z-10 text-white/70" />
+                  <FileText size={16} className="relative z-10 text-[#607895]" />
                   <span className="relative z-10">{t("blog")}</span>
                 </Link>
 
 <Link
   href="/guide"
-  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
 >
-  <BookOpen size={16} className="relative z-10 text-white/70" />
+  <BookOpen size={16} className="relative z-10 text-[#607895]" />
   <span>{t("guide")}</span>
 </Link>
 
                 <Link
                   href="/favorites"
-                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
                 >
                   <Heart
                     size={16}
-                    className={`relative z-10 ${favCount > 0 ? "text-red-500" : "text-white"}`}
+                    className={`relative z-10 ${favCount > 0 ? "text-red-500" : "text-[#314c69]"}`}
                     fill={favCount > 0 ? "currentColor" : "none"}
                   />
                   <span className="relative z-10">
                     {t("favorites")}
-                    {favCount > 0 && <span className="ml-1 text-xs font-bold text-white">({favCount})</span>}
+                    {favCount > 0 && <span className="ml-1 text-xs font-bold text-[#0b1730]">({favCount})</span>}
                   </span>
                 </Link>
 
                 <Link
                   href="/orders"
-                 className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+                 className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
                 >
 
-                  <ClipboardList size={16} className="relative z-10 text-white/70" />
+                  <ClipboardList size={16} className="relative z-10 text-[#607895]" />
                   <span className="relative z-10">{t("orders")}</span>
                 </Link>
 
                 <Link
                   href="/cart"
-                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
                 >
-                  <ShoppingCart size={16} className="relative z-10 text-white/85" />
+                  <ShoppingCart size={16} className="relative z-10 text-[#31506f]" />
                   <span className="relative z-10">
                     {t("cart")}{" "}
-                    {cartCount > 0 && <span className="ml-1 text-xs font-bold text-white/80">({cartCount})</span>}
+                    {cartCount > 0 && <span className="ml-1 text-xs font-bold text-[#607895]">({cartCount})</span>}
                   </span>
                 </Link>
 
@@ -385,7 +385,7 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
   type="button"
   onClick={logout}
   aria-label={t("logout")}
-  className="group relative rounded-full p-2 text-white hover:bg-[#1062ad] transition"
+  className="group relative rounded-full p-2 text-[#0b1730] hover:bg-[#eef6ff] transition"
 >
 <LogOut
   size={18}
@@ -397,21 +397,21 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
               <>
                 <Link
   href="/blog"
-  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
 >
-  <FileText size={16} className="text-white" />
+  <FileText size={16} className="text-[#0b1730]" />
   <span>{t("blog")}</span>
 </Link>
 <Link
   href="/guide"
-  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
 >
-  <BookOpen size={16} className="relative z-10 text-white/70" />
+  <BookOpen size={16} className="relative z-10 text-[#607895]" />
   <span className="relative z-10">{t("guide")}</span>
 </Link>
                 <Link
                   href="/login"
-                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+                  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
                 >
                   <span className="relative z-10">{t("login")}</span>
                 </Link>
@@ -432,16 +432,16 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
               href="/help"
               aria-label={activeLocale === "es" ? "Ayuda" : "Help"}
               title={activeLocale === "es" ? "Ayuda" : "Help"}
-              className="rounded-full p-2 text-white hover:bg-[#1062ad]"
+              className="rounded-full p-2 text-[#0b1730] hover:bg-[#eef6ff]"
             >
-                            <HelpCircle size={18} className="relative z-10 text-white/80" />
+                            <HelpCircle size={18} className="relative z-10 text-[#607895]" />
             </Link>
 {/* ✅ LANGUAGE SWITCHER (desktop) */}
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setLangOpen((v) => !v)}
-                className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-white hover:bg-[#1062ad]"
+                className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
 >
                 <img
                   src={activeLocale === "es" ? "/flags/es.png" : "/flags/us.png"}
@@ -452,7 +452,7 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
                   draggable={false}
                 />
                 <span key={`label-${activeLocale}`}>{activeLocale === "es" ? "ES" : "EN"}</span>
-                <span className="text-white/50">▾</span>
+                <span className="text-[#8aa0b9]">▾</span>
               </button>
 
               {langOpen && (
@@ -460,7 +460,7 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
                   <button
                     type="button"
                     onClick={() => switchLocale("en")}
-                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#d7e8fb] hover:bg-[#18365f]/85"
+                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#243b56] hover:bg-[#eef6ff]"
                   >
                     <Image src="/flags/us1.png" alt="English" width={18} height={18} className="rounded-sm" />
                     <span>English</span>
@@ -469,7 +469,7 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
                   <button
                     type="button"
                     onClick={() => switchLocale("es")}
-                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#d7e8fb] hover:bg-[#18365f]/85"
+                    className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#243b56] hover:bg-[#eef6ff]"
                   >
                     <Image src="/flags/es.png" alt="Español" width={18} height={18} className="rounded-sm" />
                     <span>Español</span>
@@ -489,7 +489,7 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
       <span
         className={`absolute -inset-3 rounded-full bg-gradient-to-r ${glow} opacity-0 blur-xl transition group-hover:opacity-40 -z-10`}
       />
-      <Image src="/nb-logo3.png" alt="NB" width={40} height={40} className="h-10 w-10 object-contain" priority />
+      <Image src="/nb-logo3.png" alt="NB" width={40} height={40} className="h-9 w-9 object-contain" priority />
     </Link>
 
     <div className="min-w-0 flex-1">
@@ -497,7 +497,7 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
 <div className="relative w-full group">
 <Search
   size={17}
-  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#8ea8cb] transition group-hover:text-[#b7d4f8] group-focus-within:text-[#5f7593]"
+  className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#7187a1] transition group-hover:text-[#2563eb] group-focus-within:text-[#2563eb]"
 />
     <input
       placeholder={t("searchPlaceholder")}
@@ -515,13 +515,13 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
         const safePath = pathname ?? "/";
         router.replace(qs ? `${safePath}?${qs}` : safePath);
       }}
-      className="w-full rounded-full border border-white/10 bg-white/[0.04] py-2 pl-11 pr-5 text-sm text-white/90 placeholder:text-white/40 outline-none transition hover:bg-white hover:text-gray-900 hover:placeholder:text-gray-500 focus:bg-white focus:text-gray-900 focus:placeholder:text-gray-500 focus:ring-2 focus:ring-sky-500/30"
+      className="w-full rounded-full border border-[#dbe5f0] bg-[#f7f9fc] py-2 pl-11 pr-5 text-sm text-[#0b1730] placeholder:text-[#7b8ea7] outline-none transition hover:border-blue-300 hover:bg-white focus:bg-white focus:ring-2 focus:ring-blue-500/20"
 />
   </div>
 ) : (
         <Link
   href="/"
-  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-white hover:bg-sky-500"
+  className="flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
 >
   {t("cards")}
 </Link>
@@ -534,7 +534,7 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
         <button
   type="button"
   onClick={() => setLangOpen((v) => !v)}
-  className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-white hover:bg-sky-500"
+  className="flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold text-[#0b1730] hover:bg-[#eef6ff]"
 >
           <img
             src={activeLocale === "es" ? "/flags/es.png" : "/flags/us.png"}
@@ -544,15 +544,15 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
             className="rounded-sm"
             draggable={false}
           />
-          <span className="text-white/50">▾</span>
+          <span className="text-[#8aa0b9]">▾</span>
         </button>
 
         {langOpen && (
-          <div className="absolute right-0 mt-2 w-40 rounded-xl border border-white/10 bg-[#0f0f18]/95 shadow-2xl backdrop-blur">
+          <div className="absolute right-0 mt-2 w-40 rounded-xl border border-[#dbe5f0] bg-[#0f0f18]/95 shadow-2xl backdrop-blur">
             <button
               type="button"
               onClick={() => switchLocale("en")}
-              className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#d7e8fb] hover:bg-[#18365f]/85"
+              className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#243b56] hover:bg-[#eef6ff]"
             >
               <Image src="/flags/us.png" alt="English" width={18} height={18} className="rounded-sm" />
               <span>English</span>
@@ -561,7 +561,7 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
             <button
               type="button"
               onClick={() => switchLocale("es")}
-              className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#d7e8fb] hover:bg-[#18365f]/85"
+              className="flex w-full items-center gap-2 px-3 py-2 text-sm text-[#243b56] hover:bg-[#eef6ff]"
             >
               <Image src="/flags/es.png" alt="Español" width={18} height={18} className="rounded-sm" />
               <span>Español</span>
@@ -575,9 +575,9 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
   href="/help"
   aria-label={activeLocale === "es" ? "Ayuda" : "Help"}
   title={activeLocale === "es" ? "Ayuda" : "Help"}
-  className="rounded-full p-2 text-white hover:bg-sky-500"
+  className="rounded-full p-2 text-[#0b1730] hover:bg-[#eef6ff]"
 >
-  <HelpCircle size={18} className="text-white" />
+  <HelpCircle size={18} className="text-[#0b1730]" />
 </Link>
 
       {/* ✅ CART ICON BUTTON (mobile top bar) */}
@@ -585,9 +585,9 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
   href="/cart"
   aria-label={activeLocale === "es" ? "Carrito" : "Cart"}
   title={activeLocale === "es" ? "Carrito" : "Cart"}
-  className="relative rounded-full p-2 text-white hover:bg-sky-500"
+  className="relative rounded-full p-2 text-[#0b1730] hover:bg-[#eef6ff]"
 >
-  <ShoppingCart size={18} className="text-white" />
+  <ShoppingCart size={18} className="text-[#0b1730]" />
 
         {cartCount > 0 && (
           <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#3b82f6] text-white text-[11px] leading-[18px] font-bold text-center">
@@ -600,10 +600,10 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
       <button
   type="button"
   onClick={() => setMobileMenuOpen(true)}
-  className="rounded-full p-2 text-white hover:bg-sky-500"
+  className="rounded-full p-2 text-[#0b1730] hover:bg-[#eef6ff]"
   aria-label="Open menu"
 >
-  <Menu size={18} className="text-white" />
+  <Menu size={18} className="text-[#0b1730]" />
 </button>
     </div>
   </div>
@@ -614,17 +614,17 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
           mobileMenuOpen &&
           createPortal(
             <div className="fixed inset-0 z-[9999] sm:hidden">
-              <div className="absolute inset-0 bg-black/60" onClick={() => setMobileMenuOpen(false)} />
-              <div className="absolute right-0 top-0 h-full w-[86%] max-w-sm bg-[#0b1a31] border-l border-[#9ecbff]/12 shadow-[0_25px_80px_rgba(0,0,0,0.45)]">
-                <div className="flex items-center justify-between border-b border-[#9ecbff]/10 px-4 py-4">
-                  <div className="text-sm font-bold text-[#eef6ff]">Menu</div>
+              <div className="absolute inset-0 bg-slate-950/35" onClick={() => setMobileMenuOpen(false)} />
+              <div className="absolute right-0 top-0 h-full w-[86%] max-w-sm bg-white border-l border-[#dbe5f0] shadow-[0_25px_80px_rgba(0,0,0,0.45)]">
+                <div className="flex items-center justify-between border-b border-[#dbe5f0] px-4 py-4">
+                  <div className="text-sm font-bold text-[#0b1730]">Menu</div>
                  <button
   type="button"
   onClick={() => setMobileMenuOpen(false)}
-  className="rounded-full p-2 text-white hover:bg-sky-500"
+  className="rounded-full p-2 text-[#0b1730] hover:bg-[#eef6ff]"
   aria-label="Close menu"
 >
-  <X size={18} className="text-white" />
+  <X size={18} className="text-[#0b1730]" />
 </button>
                 </div>
 
@@ -632,17 +632,17 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
                   <Link
                     href="/blog"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white/85 hover:bg-white/[0.07]"
+                    className="flex items-center gap-3 rounded-xl border border-[#dbe5f0] bg-[#f7f9fc] px-4 py-3 text-sm font-semibold text-[#31506f] hover:bg-[#edf4fb]"
                   >
-                    <FileText size={16} className="text-white/70" />
+                    <FileText size={16} className="text-[#607895]" />
                     {t("blog")}
                   </Link>
 <Link
   href="/guide"
   onClick={() => setMobileMenuOpen(false)}
-  className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white/85 hover:bg-white/[0.07]"
+  className="flex items-center gap-3 rounded-xl border border-[#dbe5f0] bg-[#f7f9fc] px-4 py-3 text-sm font-semibold text-[#31506f] hover:bg-[#edf4fb]"
 >
-  <BookOpen size={16} className="text-white/70" />
+  <BookOpen size={16} className="text-[#607895]" />
   {t("guide")}
 </Link>
 
@@ -652,10 +652,10 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
                       <Link
                         href="/favorites"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white/85 hover:bg-white/[0.07]"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#dbe5f0] bg-[#f7f9fc] px-4 py-3 text-sm font-semibold text-[#31506f] hover:bg-[#edf4fb]"
                       >
                         <span className="flex items-center gap-3">
-                          <Heart size={16} className="text-white/70" />
+                          <Heart size={16} className="text-[#607895]" />
                           {t("favorites")}
                         </span>
                       </Link>
@@ -663,14 +663,14 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
                       <Link
                         href="/cart"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white/85 hover:bg-white/[0.07]"
+                        className="flex items-center justify-between gap-3 rounded-xl border border-[#dbe5f0] bg-[#f7f9fc] px-4 py-3 text-sm font-semibold text-[#31506f] hover:bg-[#edf4fb]"
                       >
                         <span className="flex items-center gap-3">
-                          <ShoppingCart size={16} className="text-white/70" />
+                          <ShoppingCart size={16} className="text-[#607895]" />
                           {t("cart")}
                         </span>
                         {cartCount > 0 && (
-                          <span className="rounded-full bg-white/[0.08] border border-white/10 px-2 py-0.5 text-xs font-bold text-white">
+                          <span className="rounded-full bg-[#eef6ff] border border-[#dbe5f0] px-2 py-0.5 text-xs font-bold text-[#0b1730]">
                             {cartCount}
                           </span>
                         )}
@@ -679,9 +679,9 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
                       <Link
                         href="/orders"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white/85 hover:bg-white/[0.07]"
+                        className="flex items-center gap-3 rounded-xl border border-[#dbe5f0] bg-[#f7f9fc] px-4 py-3 text-sm font-semibold text-[#31506f] hover:bg-[#edf4fb]"
                       >
-                        <Receipt size={16} className="text-white/70" />
+                        <Receipt size={16} className="text-[#607895]" />
                         {t("orders")}
                       </Link>
 
@@ -692,9 +692,9 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
                           setMobileMenuOpen(false);
                           router.push(`/${locale}/login`);
                         }}
-                        className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white/85 hover:bg-white/[0.07]"
+                        className="flex w-full items-center gap-3 rounded-xl border border-[#dbe5f0] bg-[#f7f9fc] px-4 py-3 text-sm font-semibold text-[#31506f] hover:bg-[#edf4fb]"
                       >
-                        <LogOut size={16} className="text-white/70" />
+                        <LogOut size={16} className="text-[#607895]" />
                         {t("logout")}
                       </button>
                     </>
@@ -703,7 +703,7 @@ className={`peer w-full rounded-full ${border} ${surfaceSoft} py-2 pl-11 pr-5 te
                       <Link
                         href="/login"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm font-semibold text-white/85 hover:bg-white/[0.07]"
+                        className="flex items-center justify-center gap-3 rounded-xl border border-[#dbe5f0] bg-[#f7f9fc] px-4 py-3 text-sm font-semibold text-[#31506f] hover:bg-[#edf4fb]"
                       >
                         {t("login")}
                       </Link>
